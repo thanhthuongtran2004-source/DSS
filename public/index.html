@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Logistics DSS</title>
+
+<!-- Bootstrap -->
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+<!-- Leaflet Map -->
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container-fluid">
+
+<div class="row">
+
+<!-- SIDEBAR -->
+
+<div class="col-2 sidebar">
+
+<h3>DSS Logistics</h3>
+
+<ul>
+
+<li onclick="showDashboard()">Dashboard</li>
+
+<li onclick="showWarehouse()">Kho hàng</li>
+
+<li onclick="showDelivery()">Điểm giao</li>
+
+<li onclick="showVehicle()">Phương tiện</li>
+
+<li onclick="optimize()">Tối ưu phân phối</li>
+
+<li onclick="report()">Báo cáo</li>
+
+</ul>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="col-10 main">
+
+<h2 id="title">Dashboard</h2>
+
+<div id="content">
+
+<!-- DASHBOARD CARDS -->
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="cardBox">
+
+<h4>Kho hàng</h4>
+<p id="warehouseCount">0</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="cardBox">
+
+<h4>Điểm giao</h4>
+<p id="deliveryCount">0</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="cardBox">
+
+<h4>Phương tiện</h4>
+<p id="vehicleCount">0</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CHART -->
+
+<div class="mt-4">
+<canvas id="chart"></canvas>
+</div>
+
+<!-- MAP -->
+
+<div id="map"></div>
+
+<!-- ROUTE RESULT -->
+
+<div class="mt-4">
+
+<h3>Phương án phân phối tối ưu</h3>
+
+<button class="btn btn-primary"
+onclick="runOptimization()">
+Tính route
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<!-- TABLE -->
+
+<h3 class="mt-4">Danh sách điểm giao</h3>
+
+<table class="table table-striped">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Tên</th>
+<th>Latitude</th>
+<th>Longitude</th>
+<th>Demand</th>
+
+</tr>
+
+</thead>
+
+<tbody id="deliveryTable">
+
+</tbody>
+
+</table>
+
+<button class="btn btn-success"
+onclick="exportExcel()">
+Xuất báo cáo
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- JS LIBRARIES -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
